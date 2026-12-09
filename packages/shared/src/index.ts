@@ -15,12 +15,6 @@ export const otpSchema = z
 
 export const OTP_EXPIRES_IN_SECONDS = 600;
 
-export const sendOtpInputSchema = z.object({ email: emailSchema });
-export type SendOtpInput = z.infer<typeof sendOtpInputSchema>;
-
-export const verifyOtpInputSchema = z.object({ email: emailSchema, otp: otpSchema });
-export type VerifyOtpInput = z.infer<typeof verifyOtpInputSchema>;
-
 export const statusResponseSchema = z.object({ registrationOpen: z.boolean() });
 export type StatusResponse = z.infer<typeof statusResponseSchema>;
 

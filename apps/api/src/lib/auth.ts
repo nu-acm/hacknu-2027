@@ -21,11 +21,7 @@ export type AuthEnv = {
   GAS_SECRET: string;
 };
 
-export const TRUSTED_ORIGINS = [
-  "http://localhost:5173",
-  "https://hacknu-2027.acmsc.workers.dev",
-  "https://hacknu.nuacm.kz",
-];
+export const TRUSTED_ORIGINS = ["http://localhost:5173", "https://hacknu.nuacm.kz"];
 
 // Workers only expose env per request, so build a fresh instance for each one.
 export function createAuth(env: AuthEnv) {
