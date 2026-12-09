@@ -6,3 +6,6 @@ GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 GAS_URL=
 GAS_SECRET=
+
+# Local dev keeps registration open; production uses the value in wrangler.jsonc.
+REGISTRATION_OPEN=true

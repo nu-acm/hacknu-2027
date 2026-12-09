@@ -1,5 +1,7 @@
-import { exports } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+
+import app from "../src/index";
 
 const GAS_URL = "https://gas.example.test/exec";
 
@@ -105,5 +107,41 @@ describe("email OTP sign-in", () => {
       statuses.push(res.status);
     }
     expect(statuses).toEqual([200, 200, 200, 429]);
+  });
+});
+
+describe("while registration is closed", () => {
+  const closedEnv = { ...env, REGISTRATION_OPEN: "false" };
+
+  function closedApi(path: string, init?: RequestInit) {
+    return app.fetch(new Request(`${BASE}${path}`, init), closedEnv);
+  }
+
+  it("reports the status", async () => {
+    expect(await (await closedApi("/api/status")).json()).toEqual({ registrationOpen: false });
+    expect(await (await api("/api/status")).json()).toEqual({ registrationOpen: true });
+  });
+
+  it("refuses to send codes or start OAuth", async () => {
+    for (const [path, body] of [
+      [
+        "/api/auth/email-otp/send-verification-otp",
+        { email: "early@example.com", type: "sign-in" },
+      ],
+      ["/api/auth/sign-in/social", { provider: "github", callbackURL: "/dashboard" }],
+    ] as const) {
+      const res = await closedApi(path, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...ORIGIN },
+        body: JSON.stringify(body),
+      });
+      expect(res.status).toBe(403);
+    }
+    expect(sentMail).toHaveLength(0);
+  });
+
+  it("still answers session checks", async () => {
+    const res = await closedApi("/api/auth/get-session");
+    expect(res.status).toBe(200);
   });
 });

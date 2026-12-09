@@ -7,6 +7,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "observability": { "enabled": true },
+  // Flip to "true" and push to open registration (sign-in and sign-up).
+  "vars": { "REGISTRATION_OPEN": "false" },
   "secrets": {
     "required": [
       "BETTER_AUTH_SECRET",

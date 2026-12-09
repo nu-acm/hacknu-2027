@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/lib/auth-client";
-import { sessionQuery } from "@/lib/queries";
+import { registrationIsOpen, sessionQuery } from "@/lib/queries";
 
 const RESEND_COOLDOWN_SECONDS = 30;
 
@@ -44,6 +44,7 @@ export const Route = createFileRoute("/sign-in")({
   validateSearch: searchSchema,
   head: () => ({ meta: [{ title: "Sign in | HackNU/27" }] }),
   beforeLoad: async ({ context, search }) => {
+    if (!(await registrationIsOpen(context.queryClient))) throw redirect({ to: "/" });
     const session = await context.queryClient.ensureQueryData(sessionQuery);
     if (session) throw redirect({ href: safeRedirect(search.redirect) });
   },

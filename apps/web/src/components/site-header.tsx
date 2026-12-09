@@ -2,10 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { buttonVariants } from "@/components/ui/button";
-import { sessionQuery } from "@/lib/queries";
+import { sessionQuery, statusQuery } from "@/lib/queries";
 
 export function SiteHeader() {
   const { data: session } = useQuery(sessionQuery);
+  const { data: status } = useQuery(statusQuery);
 
   return (
     <header className="border-b">
@@ -14,7 +15,7 @@ export function SiteHeader() {
           HackNU<span className="text-muted-foreground">/27</span>
         </Link>
         <nav aria-label="Main">
-          {session ? (
+          {!status?.registrationOpen ? null : session ? (
             <Link to="/dashboard" className={buttonVariants({ variant: "ghost", size: "sm" })}>
               Dashboard
             </Link>

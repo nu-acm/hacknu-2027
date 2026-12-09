@@ -4,13 +4,28 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { healthQuery, sessionQuery } from "@/lib/queries";
+import { healthQuery, sessionQuery, statusQuery } from "@/lib/queries";
+import { ComingSoon } from "@/components/coming-soon";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
 function HomePage() {
+  const status = useQuery(statusQuery);
+
+  if (status.isPending) {
+    return (
+      <p role="status" className="mx-auto flex w-full max-w-3xl items-center gap-2 px-4 py-12">
+        <Spinner /> Loading
+      </p>
+    );
+  }
+  if (!status.data?.registrationOpen) return <ComingSoon />;
+  return <OpenHome />;
+}
+
+function OpenHome() {
   const health = useQuery(healthQuery);
   const { data: session } = useQuery(sessionQuery);
 

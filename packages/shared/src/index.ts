@@ -21,6 +21,9 @@ export type SendOtpInput = z.infer<typeof sendOtpInputSchema>;
 export const verifyOtpInputSchema = z.object({ email: emailSchema, otp: otpSchema });
 export type VerifyOtpInput = z.infer<typeof verifyOtpInputSchema>;
 
+export const statusResponseSchema = z.object({ registrationOpen: z.boolean() });
+export type StatusResponse = z.infer<typeof statusResponseSchema>;
+
 export const healthResponseSchema = z.object({ ok: z.literal(true) });
 export type HealthResponse = z.infer<typeof healthResponseSchema>;
 

@@ -5,7 +5,10 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { renderApp } from "./render-app";
 
 const auth = vi.hoisted(() => {
-  const state = { session: null as null | { user: { id: string; email: string } } };
+  const state = {
+    session: null as null | { user: { id: string; email: string } },
+    registrationOpen: true,
+  };
   return {
     state,
     getSession: vi.fn(async () => ({ data: state.session, error: null })),
@@ -30,6 +33,9 @@ vi.mock("@/lib/auth-client", () => ({
 
 vi.mock("@/lib/api", () => ({
   api: {
+    status: {
+      $get: vi.fn(async () => Response.json({ registrationOpen: auth.state.registrationOpen })),
+    },
     health: { $get: vi.fn(async () => Response.json({ ok: true })) },
     me: {
       $get: vi.fn(async () =>
@@ -50,6 +56,7 @@ vi.mock("@/lib/api", () => ({
 
 beforeEach(() => {
   auth.state.session = null;
+  auth.state.registrationOpen = true;
   vi.clearAllMocks();
 });
 
@@ -132,5 +139,33 @@ describe("/sign-in", () => {
     await user.click(screen.getByRole("button", { name: "Email me a sign-in code" }));
     await user.click(await screen.findByRole("button", { name: "Use a different email" }));
     expect(await screen.findByLabelText("Email")).toHaveValue("a@example.com");
+  });
+});
+
+describe("before registration opens", () => {
+  beforeEach(() => {
+    auth.state.registrationOpen = false;
+  });
+
+  it("shows coming soon with no sign-in link", async () => {
+    renderApp("/");
+    expect(await screen.findByText("Coming soon")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /sign in/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "acmsc@nu.edu.kz" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Telegram: HackNU" })).toHaveAttribute(
+      "href",
+      "https://t.me/HackNU",
+    );
+  });
+
+  it.each(["/sign-in", "/dashboard"])("redirects %s to the home page", async (path) => {
+    const { router } = renderApp(path);
+    expect(await screen.findByText("Coming soon")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/");
+  });
+
+  it("keeps the policy pages reachable", async () => {
+    renderApp("/privacy");
+    expect(await screen.findByRole("heading", { name: "Privacy Policy" })).toBeInTheDocument();
   });
 });

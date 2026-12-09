@@ -14,10 +14,11 @@ import {
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/lib/auth-client";
-import { meQuery, sessionQuery } from "@/lib/queries";
+import { meQuery, registrationIsOpen, sessionQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/dashboard")({
   beforeLoad: async ({ context, location }) => {
+    if (!(await registrationIsOpen(context.queryClient))) throw redirect({ to: "/" });
     const session = await context.queryClient.ensureQueryData(sessionQuery);
     if (!session) {
       throw redirect({ to: "/sign-in", search: { redirect: location.href } });

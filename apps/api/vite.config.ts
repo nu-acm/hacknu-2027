@@ -22,6 +22,7 @@ export default defineConfig({
           GOOGLE_CLIENT_SECRET: "test",
           GAS_URL: "https://gas.example.test/exec",
           GAS_SECRET: "test",
+          REGISTRATION_OPEN: "true",
         },
       },
     })),
