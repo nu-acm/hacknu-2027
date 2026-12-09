@@ -5,7 +5,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "hacknu.nuacm.kz", "custom_domain": true }],
   "observability": { "enabled": true },
   // Flip to "true" and push to open registration (sign-in and sign-up).
   "vars": { "REGISTRATION_OPEN": "false" },

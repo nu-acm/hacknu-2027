@@ -58,8 +58,9 @@ Registration site for HackNU/27, the student hackathon by the NU ACM Student Cha
 
 - Worker env: `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GAS_URL`, `GAS_SECRET`. They are listed in `wrangler.jsonc` under `secrets.required`, which also drives type generation.
 - Local values live in `apps/api/.dev.vars` (gitignored; copy `.dev.vars.example`). `BETTER_AUTH_URL` is `http://localhost:5173` locally. With `GAS_URL` empty, OTP codes are logged to the `wrangler dev` console instead of emailed.
-- Production values are Worker secrets (`vpx wrangler secret put <NAME>` in `apps/api`). `BETTER_AUTH_URL` is `https://hacknu-2027.acmsc.workers.dev` until launch, then `https://hacknu.nuacm.kz`.
+- Production values are Worker secrets (`vpx wrangler secret put <NAME>` in `apps/api`). `BETTER_AUTH_URL` is `https://hacknu.nuacm.kz`.
 - `REGISTRATION_OPEN` (a plain var in `wrangler.jsonc`, not a secret): while it's `"false"` the site shows a coming-soon page, `/sign-in` and `/dashboard` redirect home, and the auth API only answers `get-session` and `sign-out` (403 otherwise). Set it to `"true"` and push to open registration. Local `.dev.vars` sets it to `true`.
+- The site is served only at https://hacknu.nuacm.kz (custom domain in `wrangler.jsonc`; the workers.dev and preview URLs are off).
 - Cloudflare: always the acmsc account (`account_id` is pinned in `wrangler.jsonc`). Never print or commit secrets.
 
 ## Gotchas
