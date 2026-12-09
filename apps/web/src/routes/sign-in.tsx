@@ -117,7 +117,9 @@ function SignInPage() {
               </Button>
             </div>
 
-            <FieldSeparator>or</FieldSeparator>
+            <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
+              or
+            </FieldSeparator>
 
             {step === "email" ? (
               <EmailStep
