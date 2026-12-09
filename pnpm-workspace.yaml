@@ -1,0 +1,41 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+catalogMode: prefer
+
+catalog:
+  "@cloudflare/vitest-plugin": ^1.10.4
+  "@cloudflare/workers-types": ^5.20261207.1
+  "@hono/zod-validator": ^0.9.1
+  "@tanstack/react-query": ^5.108.7
+  "@tanstack/react-router": ^1.171.0
+  "@tanstack/router-plugin": ^1.170.1
+  "@testing-library/dom": ^10.4.2
+  "@testing-library/jest-dom": ^8.0.0
+  "@testing-library/react": ^16.3.3
+  "@testing-library/user-event": ^14.6.14
+  "@types/node": ^26.6.5
+  better-auth: ^1.7.30
+  drizzle-kit: ^0.31.11
+  drizzle-orm: ^0.45.4
+  hono: ^5.0.0
+  jsdom: ^31.0.1
+  typescript: ^7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  wrangler: ^4.171.1
+  zod: ^4.6.7
+overrides:
+  vite@*: "catalog:"
+permissions:
+  "@tanstack/react-router":
+    skills: true
+  "@tanstack/router-plugin":
+    skills: true
+  "@ui-sdk/core":
+    skills: true
+allowBuilds:
+  esbuild: true
+  workerd: true

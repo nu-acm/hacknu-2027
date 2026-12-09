@@ -1,0 +1,23 @@
+{
+  "name": "@hacknu-2027/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hacknu-2027/shared": "workspace:*",
+    "@hono/zod-validator": "catalog:",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "catalog:",
+    "@cloudflare/workers-types": "catalog:",
+    "drizzle-kit": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
