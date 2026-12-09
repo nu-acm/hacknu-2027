@@ -42,7 +42,9 @@ function safeRedirect(target: string | undefined): string {
 
 export const Route = createFileRoute("/sign-in")({
   validateSearch: searchSchema,
-  head: () => ({ meta: [{ title: "Sign in | HackNU/27" }] }),
+  head: () => ({
+    meta: [{ title: "Sign in | HackNU/27" }, { name: "robots", content: "noindex" }],
+  }),
   beforeLoad: async ({ context, search }) => {
     if (!(await registrationIsOpen(context.queryClient))) throw redirect({ to: "/" });
     const session = await context.queryClient.ensureQueryData(sessionQuery);

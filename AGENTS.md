@@ -37,7 +37,7 @@ Registration site for HackNU/27, the student hackathon by the NU ACM Student Cha
 ## Layout
 
 - `apps/web` (`@hacknu-2027/web`): Vite + React SPA. TanStack Router (file routes in `src/routes`, generated `src/routeTree.gen.ts`), TanStack Query, shadcn components on UI SDK (`src/components/ui`), Better Auth React client (`src/lib/auth-client.ts`), typed Hono RPC client (`src/lib/api.ts`).
-- `apps/api` (`@hacknu-2027/api`): Hono on Cloudflare Workers. Source-only package so web can import `AppType`. Routes in `src/index.ts` under `/api`; Better Auth factory in `src/lib/auth.ts`; Drizzle schema in `src/db`; migrations in `drizzle/`; Worker config in `wrangler.jsonc`. It also serves `apps/web/dist` as static assets (SPA fallback, `/api/*` runs the Worker first).
+- `apps/api` (`@hacknu-2027/api`): Hono on Cloudflare Workers. Source-only package so web can import `AppType`. Routes in `src/index.ts` under `/api`; Better Auth factory in `src/lib/auth.ts`; Drizzle schema in `src/db`; migrations in `drizzle/`; Worker config in `wrangler.jsonc`. It also serves `apps/web/dist` as static assets (SPA fallback; `/api/*` and `/.well-known/*` run the Worker first, so unknown `/.well-known` paths get a real 404).
 - `packages/shared` (`@hacknu-2027/shared`): source-only Zod schemas and types used by both apps (email, 6-digit OTP, API payloads).
 - `gas/`: the Google Apps Script mailer (`Code.gs`, deployed as is) and its deploy notes.
 

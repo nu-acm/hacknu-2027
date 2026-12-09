@@ -1,0 +1,17 @@
+# HackNU/27
+
+> HackNU/27 is the 10th annual 24-hour student hackathon by the NU ACM Student Chapter at Nazarbayev University, Astana, Kazakhstan. This site is where participants sign in and register.
+
+## Pages
+
+- [Home](https://hacknu.nuacm.kz/): event overview and contact links
+- [Privacy Policy](https://hacknu.nuacm.kz/privacy): what data registration collects and how it is used
+- [Terms of Service](https://hacknu.nuacm.kz/terms): rules for using the registration platform
+
+## Contact
+
+- [HackNU on Telegram](https://t.me/HackNU)
+- [HackNU chat on Telegram](https://t.me/hacknu_chat)
+- [NU ACM Student Chapter on Instagram](https://www.instagram.com/nuacmsc/)
+- [NU ACM Student Chapter on LinkedIn](https://www.linkedin.com/company/nuacmsc)
+- [Email](mailto:acmsc@nu.edu.kz): acmsc@nu.edu.kz

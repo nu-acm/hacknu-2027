@@ -37,8 +37,8 @@ export function ComingSoon() {
         HackNU<span className="text-muted-foreground">/27</span>
       </h1>
       <p className="max-w-prose text-lg text-muted-foreground">
-        The student hackathon by the NU ACM Student Chapter at Nazarbayev University, Astana.
-        Registration isn't open yet.
+        The 10th annual 24-hour student hackathon by the NU ACM Student Chapter at Nazarbayev
+        University, Astana. Registration isn't open yet.
       </p>
       <ul className="flex flex-wrap gap-x-6 gap-y-3">
         {CONTACT_LINKS.map(({ network, label, href, icon: Icon }) => (

@@ -34,7 +34,8 @@ function OpenHome() {
       <section className="flex flex-col gap-4">
         <h1 className="font-heading text-4xl font-semibold tracking-tight">HackNU/27</h1>
         <p className="max-w-prose text-muted-foreground">
-          The student hackathon by the NU ACM Student Chapter at Nazarbayev University, Astana.
+          The 10th annual 24-hour student hackathon by the NU ACM Student Chapter at Nazarbayev
+          University, Astana.
         </p>
         <div>
           <Link to={session ? "/dashboard" : "/sign-in"} className={buttonVariants({ size: "lg" })}>

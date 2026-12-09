@@ -17,6 +17,9 @@ import { authClient } from "@/lib/auth-client";
 import { meQuery, registrationIsOpen, sessionQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/dashboard")({
+  head: () => ({
+    meta: [{ title: "Dashboard | HackNU/27" }, { name: "robots", content: "noindex" }],
+  }),
   beforeLoad: async ({ context, location }) => {
     if (!(await registrationIsOpen(context.queryClient))) throw redirect({ to: "/" });
     const session = await context.queryClient.ensureQueryData(sessionQuery);

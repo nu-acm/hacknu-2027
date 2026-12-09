@@ -2,63 +2,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
+import { auth, resetMocks } from "./mocks";
 import { renderApp } from "./render-app";
 
-const auth = vi.hoisted(() => {
-  const state = {
-    session: null as null | { user: { id: string; email: string } },
-    registrationOpen: true,
-  };
-  return {
-    state,
-    getSession: vi.fn(async () => ({ data: state.session, error: null })),
-    sendVerificationOtp: vi.fn(async () => ({ data: { success: true }, error: null })),
-    signInEmailOtp: vi.fn(async ({ email }: { email: string; otp: string }) => {
-      state.session = { user: { id: "u1", email } };
-      return { data: { token: "t" }, error: null };
-    }),
-    social: vi.fn(async () => ({ data: null, error: null })),
-    signOut: vi.fn(async () => ({ data: { success: true }, error: null })),
-  };
-});
+vi.mock("@/lib/auth-client", () => import("./mocks").then((m) => m.authClientModule));
+vi.mock("@/lib/api", () => import("./mocks").then((m) => m.apiModule));
 
-vi.mock("@/lib/auth-client", () => ({
-  authClient: {
-    getSession: auth.getSession,
-    emailOtp: { sendVerificationOtp: auth.sendVerificationOtp },
-    signIn: { emailOtp: auth.signInEmailOtp, social: auth.social },
-    signOut: auth.signOut,
-  },
-}));
-
-vi.mock("@/lib/api", () => ({
-  api: {
-    status: {
-      $get: vi.fn(async () => Response.json({ registrationOpen: auth.state.registrationOpen })),
-    },
-    health: { $get: vi.fn(async () => Response.json({ ok: true })) },
-    me: {
-      $get: vi.fn(async () =>
-        Response.json({
-          user: {
-            id: "u1",
-            name: "",
-            email: "participant@example.com",
-            emailVerified: true,
-            image: null,
-            createdAt: "2026-12-09T00:00:00.000Z",
-          },
-        }),
-      ),
-    },
-  },
-}));
-
-beforeEach(() => {
-  auth.state.session = null;
-  auth.state.registrationOpen = true;
-  vi.clearAllMocks();
-});
+beforeEach(resetMocks);
 
 describe("/dashboard", () => {
   it("redirects to /sign-in when signed out", async () => {
